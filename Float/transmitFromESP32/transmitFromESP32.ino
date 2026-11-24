@@ -84,11 +84,11 @@ void loop() {
   }
 
   if (deviceConnected) {
-    pSensorCharacteristic->setValue(("hello. This is a test to see if I can transmit all of this wonderful wonderful data." + String(value)).c_str());
+    pSensorCharacteristic->setValue(("hello  " + String(value)).c_str());
     pSensorCharacteristic->notify();
     Serial.print("New value notified: ");
     Serial.println(value);
-    delay(3000); // bluetooth stack will go into congestion, if too many packets are sent, in 6 hours test i was able to go as low as 3ms
+    delay(20000); // bluetooth stack will go into congestion, if too many packets are sent, in 6 hours test i was able to go as low as 3ms
   }
 
   // disconnecting

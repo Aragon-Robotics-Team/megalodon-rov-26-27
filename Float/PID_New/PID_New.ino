@@ -12,18 +12,22 @@
 MS5837 depthSensor;
 float current_depth = 0;
 float previous_depth = 0;
-float change_depth = 0;
+float change_depth = 0; 
 StackArray <float> myStack;
 int movement_val = 3;
 int servo_pwm = 1450;
+int prev_min = 600;
+int prev_max = 2300;
 Servo linear_servo;
 
-// need to wakw up teh sensor somewhere over here, dont know how t odo that
+// need to wake up the sensor somewhere over here, dont know how to do that
   float read_depth() {
-    //i acc have zero idea how to right this, assuming we have the blue robotics one
+    //i acc have zero idea how to write this, assuming we have the blue robotics one
     depthSensor.read();
     return depthSensor.depth();
 }
+//check_movement takes the most current depth reading and the second to last depth reading and 
+//calculates the change in depth to determine if neutral bouyancy has been reached, based on if the float is sinking or rising
   int check_movement() {
     float current_depth = myStack.pop();
     float previous_depth = myStack.peek();
@@ -60,10 +64,12 @@ void setup() {
     previous_depth = myStack.peek();
     myStack.push(read_depth());
     if (check_movement() == 1){
-      servo_pwm = (servo_pwm + 2300)/2;
+      prev_min = servo_pwm;
+      servo_pwm = (servo_pwm + prev_max)/2;
     }
     else if (check_movement() == -1){
-      servo_pwm = (servo_pwm + 600)/2;
+      prev_max = servo_pwm;
+      servo_pwm = (servo_pwm + prev_min)/2;
     }
   }
 }

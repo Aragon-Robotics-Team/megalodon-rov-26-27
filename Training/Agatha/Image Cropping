@@ -1,0 +1,20 @@
+import cv2
+# image = cv2.imread("C:/Users/Wobbl/Documents/Github/megalodon-rov-26-27/Training/Agatha/cat_Painting2.jpeg" , 1)
+# Image read w/ color
+image = cv2.imread("cat_Painting2.jpeg")
+# x = horizontal, y = vertical, w = width, h = height
+# x = 100 pixels horizontally from left
+# y = 50 pixels vertically down from the top edge
+# w = 200 pixels wide going right
+# h = 150 pixels high going down
+x, y, w, h = 100, 50, 200, 150
+image_Cropped = image[y:y+h, x:x+w]
+# Image file is rewritten and resaved with the new file name "cropped_cat_Painting2.jpeg"
+# Image shall be presented as "Cropped image" when displayed, as well as with its new cropped cutout
+cv2.imwrite("cropped_cat_Painting2.jpeg", image_Cropped)
+cv2.imshow("Cropped image", image_Cropped)
+# No specific key is needed for the window to be destroyed
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
